@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RAGEBOT — Arena Breakout Discord Bot</title>
+  <meta name="description" content="RAGEBOT — Discord bot for Arena Breakout. Commands: !help-cmds, !help-rules." />
+  <style>
+    :root{--bg:#0b0b0d;--card:#0f1114;--muted:#9aa0a6;--accent:#ff3b3b;--glass:rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,#050506 0%, #0b0b0d 100%);color:#e6e6e6;line-height:1.45}
+    header{display:flex;align-items:center;justify-content:space-between;padding:22px;max-width:1100px;margin:0 auto}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,#111 0%,#222 60%);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--accent);font-size:22px;box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+    .title h1{margin:0;font-size:20px}
+    .title p{margin:0;color:var(--muted);font-size:13px}
+    nav{display:flex;gap:8px}
+    .btn{background:var(--accent);color:#111;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;font-weight:700}
+
+    main{max-width:1100px;margin:28px auto;padding:16px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:14px;box-shadow:0 6px 30px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.02)}
+    h2{margin:0 0 8px 0}
+    p.lead{color:var(--muted);margin:0 0 16px 0}
+    .commands{margin-top:16px}
+    .cmd{display:flex;justify-content:space-between;padding:10px;border-radius:10px;background:linear-gradient(180deg, rgba(0,0,0,0.2), transparent);margin-bottom:8px}
+    .cmd pre{margin:0;background:transparent;border:none;color:#fff;font-weight:700}
+
+    footer{max-width:1100px;margin:34px auto;padding:12px;color:var(--muted);font-size:13px;text-align:center}
+
+    .invite{display:flex;gap:8px;margin-top:12px}
+    .badge{background:rgba(255,255,255,0.03);padding:8px;border-radius:8px;color:var(--muted);font-size:13px}
+
+    @media (max-width:900px){.hero{grid-template-columns:1fr}aside{order:-1}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">RB</div>
+      <div class="title">
+        <h1>RAGEBOT</h1>
+        <p>Discord bot for Arena Breakout — simple, clean, ready to use</p>
+      </div>
+    </div>
+    <nav>
+      <button class="btn" onclick="copyInvite()">Copy Invite</button>
+      <a class="btn" href="#commands">Commands</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="card">
+        <h2>About RAGEBOT</h2>
+        <p class="lead">RAGEBOT is a lightweight Discord bot for Arena Breakout communities. It currently supports displaying server rules and showing all available commands.</p>
+
+        <div class="commands" id="commands">
+          <h3>Available Commands</h3>
+          <div class="cmd"><pre>!help-rules</pre><div class="badge">Shows the server rules with an embed</div></div>
+          <div class="cmd"><pre>!help-cmds</pre><div class="badge">Displays a list of available bot commands</div></div>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" onclick="openInvite()">Invite RAGEBOT</button>
+          <button class="btn" onclick="openSupport()">Support Server</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>RAGEBOT — ready to go! Replace invite/support links with your own. Perfect for public use.</div>
+  </footer>
+
+  <script>
+    const INVITE = 'https://discord.com/oauth2/authorize?client_id=1429640450352091199&scope=bot%20applications.commands&permissions=8';
+    function copyInvite(){navigator.clipboard.writeText(INVITE).then(()=>alert('Invite link copied to clipboard'))}
+    function openInvite(){window.open(INVITE,'_blank')}
+    function openSupport(){window.open('https://discord.gg/jPhVvKu3gY','_blank')}
+  </script>
+</body>
+</html>
